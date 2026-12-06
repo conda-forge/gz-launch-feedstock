@@ -3,7 +3,7 @@ schema_version: 1
 context:
   component_name: launch
   repo_name: ${{ "gz-" ~ component_name }}
-  version: 7.1.1
+  version: 7.1.2
   major_version: "7"
   name: ${{ repo_name ~ major_version }}
   component_version: ${{ component_name ~ major_version }}
@@ -15,15 +15,14 @@ recipe:
 
 source:
   - url: https://github.com/gazebosim/${{ repo_name }}/archive/${{ repo_name }}${{ major_version }}_${{ version }}.tar.gz
-    sha256: dba949260bf399514aaaff12e98806edeb18f89e11643e12b221caa06a7dc1e0
+    sha256: 96d581242af6cb9e000f17bd0348ff522d8347f37ef94a5de9939e6feebc76af
     patches:
       - unvendor_backward.patch
-      - 299.patch
 
 build:
   skip:
     - ppc64le
-  number: 8
+  number: 0
 
 outputs:
   - package:
