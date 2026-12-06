@@ -18,6 +18,7 @@ source:
     sha256: 96d581242af6cb9e000f17bd0348ff522d8347f37ef94a5de9939e6feebc76af
     patches:
       - unvendor_backward.patch
+      - 319.patch
 
 build:
   skip:
