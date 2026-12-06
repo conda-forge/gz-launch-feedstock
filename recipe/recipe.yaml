@@ -44,6 +44,7 @@ outputs:
       host:
         - libgz-cmake3
         - libgz-common5
+        - libgz-fuel-tools9
         - libgz-plugin2
         - libgz-tools2
         - libgz-transport13
