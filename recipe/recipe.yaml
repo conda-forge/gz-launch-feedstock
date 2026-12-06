@@ -3,7 +3,7 @@ schema_version: 1
 context:
   component_name: launch
   repo_name: ${{ "gz-" ~ component_name }}
-  version: "8.0.2"
+  version: "8.0.4"
   major_version: "8"
   name: ${{ repo_name ~ major_version }}
   component_version: ${{ component_name ~ major_version }}
@@ -15,14 +15,14 @@ recipe:
 
 source:
   - url: https://github.com/gazebosim/${{ repo_name }}/archive/${{ repo_name }}${{ major_version }}_${{ version }}.tar.gz
-    sha256: c386a8e650fb224cb6a18416b9d05fbfddde02c4543f5341946433ff327c993d
+    sha256: 31c9a244b39448cfd2436f3fcfa51d20a426c3cdd601720df59c8542012d4b29
     patches:
       - unvendor_backward.patch
 
 build:
   skip:
     - ppc64le
-  number: 8
+  number: 0
 
 outputs:
   - package:
@@ -48,6 +48,7 @@ outputs:
       host:
         - libgz-cmake4
         - libgz-common6
+        - libgz-fuel-tools10
         - libgz-plugin3
         - libgz-tools2
         - libgz-transport14
