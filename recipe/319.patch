@@ -1,0 +1,23 @@
+From f97cf936af57eb75d477487b35e4bfdbc670d330 Mon Sep 17 00:00:00 2001
+From: Guilhem Saurel <guilhem.saurel@laas.fr>
+Date: Fri, 8 May 2026 19:01:04 +0200
+Subject: [PATCH] Fix compatibility with protobuf v30 (cpp 6.30.0) (#319)
+
+Signed-off-by: Guilhem Saurel <guilhem.saurel@laas.fr>
+---
+ plugins/websocket_server/WebsocketServer.cc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/plugins/websocket_server/WebsocketServer.cc b/plugins/websocket_server/WebsocketServer.cc
+index 94fd4ff..22f40b1 100644
+--- a/plugins/websocket_server/WebsocketServer.cc
++++ b/plugins/websocket_server/WebsocketServer.cc
+@@ -50,7 +50,7 @@ using namespace gz::launch;
+ /// \param[in] _topic The topic name string.
+ /// \param[in] _type The message type string.
+ /// \return A string that is the frame header.
+-#define BUILD_HEADER(_op, _topic, _type) ((_op)+","+(_topic)+","+(_type)+",")
++#define BUILD_HEADER(_op, _topic, _type) ((_op)+","+(_topic)+","+(std::string(_type))+",")
+ 
+ /// \brief Construction a complete websocket frame.
+ /// \param[in] _op The operation string.
